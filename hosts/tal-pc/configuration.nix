@@ -2,6 +2,7 @@
   imports = [
     ./hardware-configuration.nix
     ./fan-control.nix
+    ./rgb.nix
     ../../modules/system/base/default.nix
     ../../modules/system/base/nvidia.nix
     ../../modules/system/users/tal.nix
