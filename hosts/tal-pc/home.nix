@@ -47,6 +47,7 @@
     onlyoffice-desktopeditors
     obsidian
     roomeqwizard
+    (pkgs.callPackage ../../modules/home-manager/apps/carla-output.nix {})
   ];
 
   # Nicely reload system units when changing configs

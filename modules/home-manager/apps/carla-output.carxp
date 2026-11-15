@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE CARLA-PROJECT>
+<CARLA-PROJECT VERSION="2.0">
+  <EngineSettings>
+    <ForceStereo>false</ForceStereo>
+    <MaxParameters>2048</MaxParameters>
+  </EngineSettings>
+  <Plugin>
+    <Info>
+      <Type>LV2</Type>
+      <Name>Carla Output EQ</Name>
+      <URI>http://lsp-plug.in/plugins/lv2/para_equalizer_x32_stereo</URI>
+    </Info>
+    <Data>
+      <Active>Yes</Active>
+      <ControlChannel>1</ControlChannel>
+      <Parameter><Symbol>enabled</Symbol><Value>1</Value></Parameter>
+      <Parameter><Symbol>g_in</Symbol><Value>1</Value></Parameter>
+      <Parameter><Symbol>g_out</Symbol><Value>1</Value></Parameter>
+      <Parameter><Symbol>mode</Symbol><Value>0</Value></Parameter>
+      <Parameter><Symbol>ft_0</Symbol><Value>1</Value></Parameter>
+      <Parameter><Symbol>fm_0</Symbol><Value>6</Value></Parameter>
+      <Parameter><Symbol>s_0</Symbol><Value>0</Value></Parameter>
+      <Parameter><Symbol>f_0</Symbol><Value>135</Value></Parameter>
+      <Parameter><Symbol>g_0</Symbol><Value>0.6382634791826829</Value></Parameter>
+      <Parameter><Symbol>q_0</Symbol><Value>11.944999694824219</Value></Parameter>
+      <Parameter><Symbol>ft_1</Symbol><Value>0</Value></Parameter>
+      <Parameter><Symbol>fm_1</Symbol><Value>6</Value></Parameter>
+      <Parameter><Symbol>s_1</Symbol><Value>0</Value></Parameter>
+      <Parameter><Symbol>f_1</Symbol><Value>227</Value></Parameter>
+      <Parameter><Symbol>g_1</Symbol><Value>1.842892488970554</Value></Parameter>
+      <Parameter><Symbol>q_1</Symbol><Value>1</Value></Parameter>
+      <Parameter><Symbol>ft_2</Symbol><Value>5</Value></Parameter>
+      <Parameter><Symbol>fm_2</Symbol><Value>6</Value></Parameter>
+      <Parameter><Symbol>s_2</Symbol><Value>0</Value></Parameter>
+      <Parameter><Symbol>f_2</Symbol><Value>167</Value></Parameter>
+      <Parameter><Symbol>g_2</Symbol><Value>0.12661932675109444</Value></Parameter>
+      <Parameter><Symbol>q_2</Symbol><Value>1.06</Value></Parameter>
+      <Parameter><Symbol>ft_3</Symbol><Value>1</Value></Parameter>
+      <Parameter><Symbol>fm_3</Symbol><Value>6</Value></Parameter>
+      <Parameter><Symbol>s_3</Symbol><Value>0</Value></Parameter>
+      <Parameter><Symbol>f_3</Symbol><Value>1085</Value></Parameter>
+      <Parameter><Symbol>g_3</Symbol><Value>0.5128613727293585</Value></Parameter>
+      <Parameter><Symbol>q_3</Symbol><Value>5.504000186920166</Value></Parameter>
+      <Parameter><Symbol>ft_4</Symbol><Value>3</Value></Parameter>
+      <Parameter><Symbol>fm_4</Symbol><Value>6</Value></Parameter>
+      <Parameter><Symbol>s_4</Symbol><Value>0</Value></Parameter>
+      <Parameter><Symbol>f_4</Symbol><Value>9928</Value></Parameter>
+      <Parameter><Symbol>g_4</Symbol><Value>0.8317637688195665</Value></Parameter>
+      <Parameter><Symbol>q_4</Symbol><Value>0.6666666865348816</Value></Parameter>
+    </Data>
+  </Plugin>
+  <ExternalPatchbay>
+    <Connection>
+      <Source>Carla Output EQ:Output L</Source>
+      <Target>alsa_output.usb-SMSL_SMSL_USB_AUDIO-00.iec958-stereo:playback_FL</Target>
+    </Connection>
+    <Connection>
+      <Source>Carla Output EQ:Output R</Source>
+      <Target>alsa_output.usb-SMSL_SMSL_USB_AUDIO-00.iec958-stereo:playback_FR</Target>
+    </Connection>
+  </ExternalPatchbay>
+</CARLA-PROJECT>
