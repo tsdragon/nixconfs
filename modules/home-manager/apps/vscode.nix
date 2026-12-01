@@ -18,6 +18,12 @@
   };
 in {
   home.packages = [pkgsUnstable.vscode vscodeDisableUpdateChecks];
+  xdg.mimeApps.defaultApplications = {
+    "application/x-shellscript" = "code.desktop";
+    "application/x-mkvtoolnix-gui-settings" = "code.desktop";
+    "text/plain" = "code.desktop";
+    "text/x-nfo" = "code.desktop";
+  };
 
   # WORKAROUND(2026-11-13): Suppress startup update prompts while keeping the
   # settings file writable by VS Code (including column-selection settings).

@@ -44,8 +44,8 @@
 
   # WORKAROUND(2026-06-10): KDE/Dolphin do not consistently discover Ghostty as
   # the default terminal. Re-test after Plasma or Ghostty desktop entry updates.
-  home.activation.kdeDefaultTerminal = lib.mkDefault (lib.hm.dag.entryAfter ["writeBoundary"] ''
+  home.activation.kdeDefaultTerminal = lib.hm.dag.entryAfter ["writeBoundary"] ''
     run ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file kdeglobals --group General --key TerminalApplication ghostty
     run ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file kdeglobals --group General --key TerminalService com.mitchellh.ghostty.desktop
-  '');
+  '';
 }

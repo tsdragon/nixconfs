@@ -27,24 +27,27 @@
   };
 in {
   imports = [
-    ../../modules/home-manager/base/default.nix
-    ../../modules/home-manager/base/identity.nix
+    ./firefox-location.nix
+    ../../modules/home-manager/desktop
+    ../../modules/home-manager/apps/git.nix
+    ../../modules/home-manager/apps/zsh.nix
+    ../../modules/home-manager/apps/ghostty.nix
+    ../../modules/home-manager/apps/firefox.nix
+    ../../modules/home-manager/apps/vscode.nix
+    ../../modules/home-manager/apps/opencode.nix
+    (import ../../modules/home-manager/apps/vlc.nix {})
+    (import ../../modules/home-manager/apps/mpv.nix {default = true;})
+    ../../modules/home-manager/apps/kitty.nix
+    ../../modules/home-manager/apps/obsidian.nix
     ../../modules/home-manager/bundles/3d.nix
     ../../modules/home-manager/bundles/android_dev.nix
     ../../modules/home-manager/bundles/messaging.nix
     ../../modules/home-manager/bundles/photos.nix
     ../../modules/home-manager/bundles/ripping.nix
     ../../modules/home-manager/bundles/video_editing.nix
-    ../../modules/home-manager/themes/kvantum_themes.nix
-    ../../modules/home-manager/apps/zsh.nix
-    ../../modules/home-manager/apps/firefox.nix
-    ../../modules/home-manager/apps/kitty.nix
-    ../../modules/home-manager/apps/ghostty.nix
     ../../modules/home-manager/apps/parsec.nix
     ../../modules/home-manager/apps/postybirb.nix
     #../../modules/home-manager/apps/roon.nix
-    ../../modules/home-manager/apps/git.nix
-    ../../modules/home-manager/apps/opencode.nix
     ../../modules/home-manager/apps/hermes-desktop.nix
     ../../modules/home-manager/bundles/streaming.nix
     #../../modules/home-manager/apps/vnyan.nix
@@ -66,7 +69,7 @@ in {
   home.packages = with pkgs; [
     gimp-with-plugins
     onlyoffice-desktopeditors
-    obsidian
+    tidal-hifi
     roomeqwizard
     carlaOutput
     curseforge

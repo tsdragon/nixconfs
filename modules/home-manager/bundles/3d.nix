@@ -34,7 +34,6 @@ in {
   ];
 
   xdg.mimeApps = {
-    enable = true;
     associations.added."x-scheme-handler/lycheeslicer" = "lycheeslicer.desktop";
     defaultApplications."x-scheme-handler/lycheeslicer" = "lycheeslicer.desktop";
   };

@@ -42,7 +42,6 @@
   };
 
   environment.systemPackages = with pkgs; [
-    pkgsUnstable.vscode
     bashInteractive
     coreutils
     wget

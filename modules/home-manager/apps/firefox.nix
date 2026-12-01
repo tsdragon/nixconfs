@@ -69,8 +69,6 @@
     currentVersion = 23;
     newElementCount = 1;
   };
-
-  secrets = import ../../../secrets/location.nix;
 in {
   xdg.mimeApps.defaultApplications = {
     "text/html" = "firefox.desktop";
@@ -171,12 +169,6 @@ in {
           "privacy.resistFingerprinting" = false;
           "layout.css.prefers-color-scheme.content-override" = 0;
           "signon.rememberSignons" = false;
-
-          # Accurate geolocation on desktop
-          "geo.enabled" = true;
-          "geo.provider.network.url" = secrets.myLocation;
-          "geo.provider.testing" = true;
-          "geo.provider.use_geoclue" = false;
         };
       };
     };
