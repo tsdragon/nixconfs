@@ -12,6 +12,8 @@
   programs = {
     starship = {
       enable = true;
+      # The prompt lives with the shell that enables it.
+      settings = builtins.fromTOML (builtins.readFile ./starship.toml);
     };
 
     zsh = {
