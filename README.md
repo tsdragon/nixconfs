@@ -58,6 +58,67 @@ Evaluate checks without building:
 nix flake check --no-build
 ```
 
+## Carla Audio
+
+Carla loads the writable project `~/.config/carla/output-eq.carxp`. Plugins,
+effect settings, and patchbay connections belong in that file, not in Nix.
+The project is not managed or overwritten by Home Manager; back it up separately.
+
+- `carla-output`: start the background user service.
+- `carla-output edit`: stop background processing, open the project in full Carla,
+  and restart background processing when the editor exits, including on failure.
+- `carla-output stop`, `carla-output restart`, `carla-output status`: manage the service.
+
+Save the project in Carla before closing the editor. Use its Patchbay to change
+connections; rearranging rack entries alone does not rewire audio. GUI and
+headless modes use the same JACK multiple-client engine and plugin paths.
+If native connection restoration races PipeWire, a startup helper retries the
+connections read from the project; no effect names or chain order are hard-coded.
+The editor temporarily replaces the background engine, so audio is interrupted
+during the transitions. Do not launch another Carla engine alongside it.
+
+Nix provides the packages, a stable DeepFilterNet library symlink, virtual-device
+setup, and a user service started with the graphical session. Mic selection and
+per-application device choices remain under desktop/application control.
+External devices must be connected when the project loads; restart Carla after
+reconnecting hardware if saved links are missing. At graphical login the service
+loads the saved project, or skips startup if there is no project yet. On a fresh
+home directory, use `carla-output edit` to create the project. Save it at the
+path above and close the editor to start background processing.
+
+### DeepFilterNet process isolation
+
+WORKAROUND(2026-11-16): Keep `<PreferPluginBridges>true</PreferPluginBridges>`
+in the project's `EngineSettings`. DeepFilterNet LADSPA 0.5.6 fails with two
+actively processing mono instances in the same Carla 2.5.10 process. Identical
+recorded input works with one instance, with separate host processes, and with
+Carla's native plugin bridges. Loading both plugins without feeding both inputs
+is not a sufficient regression test. The underlying shared-state mechanism has
+not been established.
+
+This project-wide option isolates the LSP plugins too. Do not turn it off while
+both DeepFilterNet instances are present. It remains a normal Carla project,
+with the existing editor and native plugin controls rather than another host.
+The editor still replaces the headless engine; persistent show/hide controls
+have not been implemented or verified.
+
+Home Manager now deploys the session-prefix-aware link restorer. It matches
+plugin names rather than stale `Carla.<number>/` prefixes. The launcher keeps a
+manual choice between the two Carla microphones and otherwise defaults to Mic 2,
+the Procaster. Mic 1 is the headset.
+
+Verification covered a service restart, all 20 saved connections involving
+plugins, and three minutes of repeated recorded speech through both complete
+mic chains simultaneously. Both DFN outputs and both virtual sources retained
+speech throughout, with no nonfinite samples. Physical microphone and monitoring
+links were restored afterward. This does not establish a fresh-login or USB
+reconnection test, subjective speech quality, or the GUI close/reopen workflow.
+The saved room EQ and Mic 1 gain retain the live settings present before repair.
+
+The project still contains stale links to old Firefox/game streams. Their
+startup warnings are separate from the verified processing links. Ordinary
+application playback uses the default Carla sink.
+
 ## Workaround Tracking
 
 Temporary fixes and compatibility shims use `WORKAROUND(YYYY-MM-DD)`, where

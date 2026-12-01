@@ -4,7 +4,9 @@
   lib,
   inputs,
   ...
-}: {
+}: let
+  carlaOutput = pkgs.callPackage ../../modules/home-manager/apps/carla-output.nix {};
+in {
   imports = [
     ../../modules/home-manager/base/default.nix
     ../../modules/home-manager/base/identity.nix
@@ -47,10 +49,28 @@
     onlyoffice-desktopeditors
     obsidian
     roomeqwizard
-    (pkgs.callPackage ../../modules/home-manager/apps/carla-output.nix {})
+    carlaOutput
   ];
 
-  # Nicely reload system units when changing configs
+  xdg.dataFile."carla/ladspa/libdeep_filter_ladspa.so".source = "${pkgs.deepfilternet}/lib/ladspa/libdeep_filter_ladspa.so";
+
+  systemd.user.services.carla-output = {
+    Unit = {
+      Description = "Carla audio processing";
+      ConditionPathExists = "%E/carla/output-eq.carxp";
+      After = ["pipewire.service" "pipewire-pulse.service" "wireplumber.service"];
+      Wants = ["pipewire.service" "pipewire-pulse.service" "wireplumber.service"];
+      PartOf = ["graphical-session.target"];
+    };
+    Service = {
+      ExecStart = "${carlaOutput}/bin/carla-output run";
+      Restart = "on-failure";
+      RestartSec = 3;
+      TimeoutStopSec = 5;
+    };
+    Install.WantedBy = ["graphical-session.target"];
+  };
+
   systemd.user.startServices = "sd-switch";
 
   # This value determines the NixOS release from which the default

@@ -34,6 +34,9 @@ def main():
                 return None
             client, port = endpoint.split(":", 1)
             plugin = aliases.get(client)
+            if plugin is None and "/" in client:
+                # Carla saves groups with a per-session prefix such as "Carla.162/".
+                plugin = aliases.get(client.split("/", 1)[1])
             matches = []
             for obj in ports:
                 props = obj["info"]["props"]
