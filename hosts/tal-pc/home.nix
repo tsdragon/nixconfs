@@ -6,6 +6,25 @@
   ...
 }: let
   carlaOutput = pkgs.callPackage ../../modules/home-manager/apps/carla-output.nix {};
+  curseforge = pkgs.appimageTools.wrapType2 {
+    pname = "curseforge";
+    version = "1.327.0-43047";
+    src = pkgs.fetchurl {
+      url = "https://curseforge.overwolf.com/electron/linux/CurseForge-1.327.0-43047.AppImage";
+      hash = "sha512-ajcSve2Wq1CgocS5zWlmdfb0pI0C+JqNvbFx6Vm9j9/fW1Q/u2dnnNvNGmi0gulEXp7tnRkYCCc7rfwtjKcoNw==";
+    };
+    extraInstallCommands = ''
+      mkdir -p "$out/share/applications"
+      cp ${pkgs.makeDesktopItem {
+        name = "curseforge";
+        desktopName = "CurseForge";
+        comment = "Manage World of Warcraft addons";
+        exec = "curseforge %U";
+        categories = ["Game"];
+        mimeTypes = ["x-scheme-handler/curseforge"];
+      }}/share/applications/curseforge.desktop "$out/share/applications/"
+    '';
+  };
 in {
   imports = [
     ../../modules/home-manager/base/default.nix
@@ -50,6 +69,7 @@ in {
     obsidian
     roomeqwizard
     carlaOutput
+    curseforge
   ];
 
   xdg.dataFile."carla/ladspa/libdeep_filter_ladspa.so".source = "${pkgs.deepfilternet}/lib/ladspa/libdeep_filter_ladspa.so";
