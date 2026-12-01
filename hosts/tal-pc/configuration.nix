@@ -71,6 +71,7 @@
   };
 
   services = {
+    lact.enable = true;
     pcscd.enable = true;
     hardware.bolt.enable = true;
     fwupd.enable = true;
