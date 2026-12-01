@@ -56,6 +56,14 @@ in {
 
   nixpkgs.config.allowUnfree = true;
 
+  # WORKAROUND(2026-12-01): rusty-v8 150.4.0 fails during GN configuration.
+  programs.mpv = {
+    package = pkgs.mpv.override {
+      yt-dlp = pkgs.yt-dlp.override {jsRuntime = pkgs.nodejs;};
+    };
+    config.ytdl-raw-options = "js-runtimes=node";
+  };
+
   home = {
     username = "tal";
     homeDirectory = "/home/tal";
