@@ -131,3 +131,21 @@ rg -n 'WORKAROUND\(' --glob '*.nix'
 
 When reviewing a marker, remove the workaround if it is no longer needed or
 update the date after confirming that the underlying issue still exists.
+
+## Luciole trial
+
+Luciole is declared in Home Manager from its own pinned upstream flake.
+It is the default handler for `inode/directory`. Dolphin remains installed;
+application Open/Save portal selection is unchanged. GVfs was already running.
+
+For immediate use without activating unrelated pending Home Manager changes,
+Luciole is also installed in the user Nix profile. Remove that extra `luciole`
+profile entry after the next normal Home Manager activation supplies the app.
+The Home Manager generation was built successfully but not activated.
+
+The live folder default was applied with `xdg-mime` and tested by opening
+`/home/tal` through `xdg-open`, which launched Luciole.
+To revert, change the declarative folder default to `org.kde.dolphin.desktop`
+and run `xdg-mime default org.kde.dolphin.desktop inode/directory`.
+Pre-trial source and MIME snapshots are under
+`~/.local/state/luciole-trial/20261126T133858/`.

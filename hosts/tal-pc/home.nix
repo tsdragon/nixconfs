@@ -37,6 +37,7 @@ in {
     ../../modules/home-manager/apps/opencode.nix
     (import ../../modules/home-manager/apps/vlc.nix {})
     (import ../../modules/home-manager/apps/mpv.nix {default = true;})
+    ../../modules/home-manager/apps/luciole.nix
     ../../modules/home-manager/apps/kitty.nix
     ../../modules/home-manager/apps/obsidian.nix
     ../../modules/home-manager/bundles/3d.nix
