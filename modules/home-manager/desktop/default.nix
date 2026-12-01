@@ -22,7 +22,6 @@ in {
     nerd-fonts.jetbrains-mono
     kdePackages.qtstyleplugin-kvantum
   ];
-  xdg.configFile."Kvantum/WhiteSurDark#".source = ./kvantum + "/WhiteSurDark#";
   qt = {
     enable = true;
     platformTheme.name = "kde";
@@ -43,6 +42,14 @@ in {
   home.activation.mimeappsSeed = lib.hm.dag.entryAfter ["writeBoundary"] ''
     if [ ! -e "${config.xdg.configHome}/mimeapps.list" ]; then
       run install -m 0644 ${mimeappsSeed} "${config.xdg.configHome}/mimeapps.list"
+    fi
+  '';
+
+  # Kvantum Manager edits this custom theme, so keep it writable.
+  home.activation.kvantumThemeSeed = lib.hm.dag.entryAfter ["linkGeneration"] ''
+    if [ ! -e "${config.xdg.configHome}/Kvantum/WhiteSurDark#/WhiteSurDark#.kvconfig" ]; then
+      run install -D -m 0644 "${./kvantum}/WhiteSurDark#/WhiteSurDark#.kvconfig" \
+        "${config.xdg.configHome}/Kvantum/WhiteSurDark#/WhiteSurDark#.kvconfig"
     fi
   '';
 }
