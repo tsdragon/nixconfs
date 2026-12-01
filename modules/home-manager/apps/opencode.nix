@@ -4,9 +4,25 @@
     context = ''
       # Global Instructions
 
-      - Follow YAGNI: implement only what the current requirements need. Do not add speculative features, abstractions, or dependencies.
-      - Follow KISS: prefer the simplest correct solution and small, focused changes. Follow existing project conventions and avoid unnecessary complexity.
-      - Use Context7 proactively for up-to-date library and API documentation when writing code, answering API questions, or configuring dependencies, without waiting to be asked. Match the project's dependency versions when available. Resolve the library ID before querying its documentation unless the ID is already known. If Context7 is unavailable or lacks the needed documentation, use official documentation and state the limitation.
+      1. Use ASD-STE100 english fors finl prose.
+
+      2. Implement only necessary functions (YAGNI).
+         - Implement only the functions that the current requirements specify.
+         - Do not add functions for possible future requirements.
+         - Do not add unnecessary abstractions or dependencies.
+
+      3. Keep the solution simple (KISS).
+         - Use the simplest solution that meets all requirements and gives correct results.
+         - Make small changes. Each change must have one clear purpose.
+         - Follow the existing rules and patterns of the project.
+         - Do not add unnecessary complexity.
+
+      4. Use Context7 for technical documentation.
+         - Use Context7 before you write relevant code, answer questions about an API, or configure dependencies. Understand what you are working with.
+         - Do not wait for a request to use Context7.
+         - Use documentation that applies to the dependency versions in the project, when this information is available.
+         - Before you request documentation, find the correct library ID. Do not do this step if you already know the ID.
+         - If Context7 is not available or does not have the necessary documentation, use the official documentation online.
     '';
     settings = {
       # Updates are managed by the pinned Nix package, not OpenCode itself.
