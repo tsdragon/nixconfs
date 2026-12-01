@@ -84,6 +84,10 @@
     # NixOS configuration entrypoint
     # Available through 'nixos-rebuild --flake .#your-hostname'
     nixosConfigurations = {
+      tal-laptop = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [./hosts/tal-laptop/configuration.nix];
+      };
       tal-pc = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = {
@@ -101,6 +105,14 @@
     # Standalone home-manager configuration entrypoint
     # Available through 'home-manager --flake .#your-username@your-hostname'
     homeConfigurations = {
+      "tal@tal-laptop" = home-manager.lib.homeManagerConfiguration {
+        pkgs = pkgsFor "x86_64-linux";
+        extraSpecialArgs = {
+          inherit inputs outputs;
+          pkgsUnstable = pkgsUnstableFor "x86_64-linux";
+        };
+        modules = [./hosts/tal-laptop/home.nix];
+      };
       "tal@tal-pc" = home-manager.lib.homeManagerConfiguration {
         pkgs = pkgsFor "x86_64-linux";
         extraSpecialArgs = {
